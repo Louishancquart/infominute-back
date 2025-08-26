@@ -14,9 +14,7 @@ public class Configuration {
         return new WebFluxConfigurerComposite() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/articles").allowedOrigins("*");
-                registry.addMapping("/articles/stream").allowedOrigins("*");
-                registry.addMapping("/articles/*").allowedOrigins("*");
+                registry.addMapping("/api/v1/articles").allowedOrigins("*");
             }
         };
     }

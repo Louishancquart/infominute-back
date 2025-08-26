@@ -11,5 +11,5 @@ import java.time.LocalDateTime;
 @Repository
 public interface ArticleRepository extends ReactiveMongoRepository<Article,String> {
 
-    Flux<Article> findAllByTimeAfter(LocalDateTime timestamp);
+    Flux<Article> findAllByTimeAfterOrderByTimeDesc(LocalDateTime timestamp);
 }

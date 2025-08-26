@@ -9,6 +9,8 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.sql.Timestamp;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @RestController
 @RequestMapping("/api/v1/articles")
@@ -20,14 +22,11 @@ public class ArticleController {
         this.articleService = articleService;
     }
 
-//    @GetMapping
-//    public Flux<ArticleDto> getAllArticles(){
-//        return articleService.getAllArticles();
-//    }
-
+    // GET
     @GetMapping( produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<ArticleDto> getAllArticlesAsAStreamSince(@RequestParam Timestamp timestamp ){
-        return articleService.getArticlesSince(timestamp);
+    public Flux<ArticleDto> getAllArticlesAsAStreamSince(@RequestParam( required = false) LocalDateTime dateTime ){
+        if(dateTime == null) dateTime = LocalDateTime.of(1970, 1,1,0,0);
+        return articleService.getArticlesSince(dateTime);
     }
 
     @GetMapping("/{id}")
@@ -46,16 +45,15 @@ public class ArticleController {
 
     // PUT
     @PutMapping
-    @ResponseStatus(HttpStatus.CREATED)
+    @ResponseStatus(HttpStatus.OK)
     public Mono<ArticleDto> putArticle(@RequestBody Mono<ArticleDto> articleDto){
         return articleService.saveArticle(articleDto);
     }
 
     // DELETE
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.OK)
-    public boolean deleteArticle(@PathVariable String id){
-        return articleService.deleteArticle(id);
+    public void deleteArticle(@PathVariable String id){
+        articleService.deleteArticle(id);
     }
 
 

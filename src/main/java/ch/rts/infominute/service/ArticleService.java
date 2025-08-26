@@ -9,6 +9,7 @@ import reactor.core.publisher.Mono;
 import reactor.core.publisher.Sinks;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Service
 public class ArticleService {
@@ -37,14 +38,15 @@ public class ArticleService {
                 .doOnError(System.out::println);
     }
 
-    public boolean deleteArticle(String id) {
-            articleRepository.deleteById(id).block();
-        return true;
+    public void deleteArticle(String id) {
+            articleRepository.deleteById(id)
+                    .doOnError(System.out::println)
+                    .doFinally(System.out::println);
     }
 
 
-    public Flux<ArticleDto> getArticlesSince(Timestamp timestamp) {
-        return articleRepository.findAllByTimeAfter(timestamp.toLocalDateTime())
+    public Flux<ArticleDto> getArticlesSince(LocalDateTime localDateTime) {
+        return articleRepository.findAllByTimeAfterOrderByTimeDesc(localDateTime)
                 .map(AppUtils::entityToDto)
                 .doOnNext(sink::tryEmitNext)
                 .doOnError(err -> System.out.println("error: " + err ));

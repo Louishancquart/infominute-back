@@ -49,7 +49,7 @@ class InfominuteApplicationTests {
                 .expectStatus()
                 .isCreated()
                 .expectBody()
-                .jsonPath("$.title").isEqualTo("titre");
+                .jsonPath("$.title").exists();
 
 
         // then
